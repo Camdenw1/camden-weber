@@ -125,8 +125,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'bit-city',
-    title: 'Bit City',
+    slug: 'mini-mayor',
+    title: 'Mini Mayor',
     context: 'Independent',
     year: '2026',
     summary:
