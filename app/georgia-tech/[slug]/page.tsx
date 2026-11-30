@@ -33,7 +33,9 @@ export default async function CoursePage({ params }: Props) {
 
         {course.why ? (
           <section className="border-t border-stone/30 pt-8 mt-10">
-            <h2 className="font-serif text-2xl mb-4">Why I&apos;m taking it</h2>
+            <h2 className="font-serif text-2xl mb-4">
+              {course.status === 'Completed' ? 'Why I took it' : 'Why I’m taking it'}
+            </h2>
             <p className="text-bark/90 leading-relaxed">{course.why}</p>
           </section>
         ) : (
@@ -42,12 +44,14 @@ export default async function CoursePage({ params }: Props) {
           </p>
         )}
 
-        {course.takeaways.length > 0 && (
+        {course.reflection.length > 0 && (
           <section className="border-t border-stone/30 pt-8 mt-10">
-            <h2 className="font-serif text-2xl mb-4">What has stuck with me</h2>
-            <ul className="space-y-3 list-disc pl-5 text-bark/90 leading-relaxed">
-              {course.takeaways.map((takeaway) => <li key={takeaway}>{takeaway}</li>)}
-            </ul>
+            <h2 className="font-serif text-2xl mb-4">
+              {course.status === 'Completed' ? 'Looking back' : 'What has stuck with me'}
+            </h2>
+            <div className="space-y-5 text-bark/90 leading-relaxed">
+              {course.reflection.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
           </section>
         )}
       </article>
