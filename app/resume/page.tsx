@@ -56,7 +56,16 @@ function RoleBlock({ item }: { item: Role }) {
       <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
         <div>
           <h3 className="font-serif text-lg font-semibold">{item.role}</h3>
-          <p className="text-stone text-sm">{[item.org, item.location].filter(Boolean).join(' · ')}</p>
+          <p className="text-stone text-sm">
+            {item.href ? (
+              <a href={item.href} target="_blank" rel="noopener noreferrer" className="text-rust hover:underline underline-offset-4">
+                {item.org}
+              </a>
+            ) : (
+              item.org
+            )}
+            {[item.about, item.location].filter(Boolean).map((part) => ` · ${part}`)}
+          </p>
         </div>
         <span className="text-stone text-sm font-sans">{item.period}</span>
       </div>

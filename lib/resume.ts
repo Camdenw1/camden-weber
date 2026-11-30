@@ -5,6 +5,8 @@
 export type Role = {
   role: string
   org: string
+  href?: string // links the org name
+  about?: string // short line on what the org does
   location?: string
   period: string
   bullets: string[]
@@ -39,6 +41,19 @@ export const experience: Role[] = [
       'Built an actionable-invoice report that flags invoices eligible for early-payment discounts, giving the AP team a direct path to discount capture.',
       'Built Alteryx workflows, Python scripts, and SQL pipelines that automate recurring financial data processes for the food and beverage, tax, sourcing, AR, and AP teams across a $3B+ enterprise with 40+ resorts.',
       'Led food and beverage financial reporting across all resorts, tracking actual vs. theoretical cost variances to surface margin leakage.',
+    ],
+  },
+  {
+    role: 'Head of Growth',
+    org: 'zauth',
+    href: 'https://zauth.inc',
+    about: 'Cybersecurity audits',
+    location: 'Remote',
+    period: 'November 2026 to Present (side role)',
+    bullets: [
+      'Lead zauth’s sales team and sell its security audits to new clients, from first outreach to close.',
+      'Designed an AI system that handles the administrative work and lead research behind sales and marketing. That leaves me free to focus on the human side as the external contact for clients and partners.',
+      'Set the growth plan across sales, marketing, and paid ads, including how to sell a recurring security product zauth is building.',
     ],
   },
   {
