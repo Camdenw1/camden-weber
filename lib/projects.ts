@@ -125,6 +125,42 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'bit-city',
+    title: 'Bit City',
+    context: 'Independent',
+    year: '2026',
+    summary:
+      'A little pixel-art town builder for my phone. It started as an AI experiment: could I build the game I always wanted as a kid?',
+    tags: ['AI-assisted development', 'Game design', 'JavaScript', 'Pixel art'],
+    link: { href: 'https://camdenw1.github.io/bit-city/', label: 'Play it (best on a phone)' },
+    sections: [
+      {
+        heading: 'Why I built it',
+        paragraphs: [
+          'This was really an AI exploration project. I wanted to see if I could make the game I always wanted as a kid. The first playable version came together in a day, and I kept adding to it over the next week. I think it’s really cool that building something like this is possible now.',
+        ],
+      },
+      {
+        heading: 'What it is',
+        bullets: [
+          { text: 'You’re the landlord of a small town. You build homes and shops, move people in, and match them with jobs (and their dream jobs).' },
+          { text: 'Rent comes in every hour, and you can give people rides around town for tips.' },
+          { text: 'As the town grows you get seasons, festivals, bus lines, and landmarks like a stadium and a skyscraper.' },
+          { text: 'It installs on my iPhone home screen and works offline.' },
+        ],
+      },
+      {
+        heading: 'How I built it',
+        bullets: [
+          { text: 'I planned it out in a design spec, then split the work between AI agents: one for the pixel art, one for the game rules, one for drawing the map, and one for the menus.' },
+          { text: 'All the pixel art in the game is drawn in code.' },
+          { text: 'It’s plain JavaScript with no frameworks, plus tests on the game rules so new features don’t break the economy.' },
+          { text: 'I tuned it through about 50 versions: prices, rewards, and anything that felt slow or confusing.' },
+        ],
+      },
+    ],
+  },
+  {
     slug: 'rl-neural-architecture-search',
     title: 'Reinforcement Learning for Neural Architecture Search',
     context: 'UCLA capstone',
@@ -144,7 +180,7 @@ export const projects: Project[] = [
   {
     slug: 'stock-forecasting',
     title: 'Stock Forecasting with LSTMs and Transformers',
-    context: '',
+    context: 'UCLA',
     summary:
       'Compared LSTM and transformer models for weekly S&P 500 forecasting, then fed the forecasts into a Modern Portfolio Theory optimization.',
     tags: ['Deep learning', 'Time series', 'Portfolio optimization'],
