@@ -150,7 +150,7 @@ function Bib({ band, value, sub }: { band: string; value: string; sub: string })
 
 export default function RecreationPage() {
   return (
-    <div className="relative pt-32 pb-24 px-6">
+    <div data-page="recreation" className="site relative pt-32 pb-24 px-6">
       <Topo className="absolute inset-x-0 top-0 h-[34rem] w-full text-rust opacity-[0.16] pointer-events-none [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" />
       <div className="relative max-w-5xl mx-auto">
 

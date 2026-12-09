@@ -5,40 +5,9 @@ import {
   experience, education, skills, extracurriculars, certifications, interests,
   type Role,
 } from '@/lib/resume'
-import { projects, type Project } from '@/lib/projects'
+import { projects } from '@/lib/projects'
 import ProjectCard from '@/components/ProjectCard'
 import Reveal from '@/components/Reveal'
-import { MarginMotif, type MotifKind } from '@/components/Motif'
-
-type Decoration = { kind: MotifKind; side: 'left' | 'right' }
-const roleDecorations: Partial<Record<string, Decoration>> = {
-  'Vail Resorts': { kind: 'mountain', side: 'left' },
-  'Breakaway Data': { kind: 'plot', side: 'right' },
-  'Westview High School': { kind: 'lacrosse', side: 'left' },
-  'Data Science Union, UCLA': { kind: 'network', side: 'right' },
-  'Phi Kappa Psi, UCLA': { kind: 'plot', side: 'right' },
-}
-const educationDecorations: Partial<Record<string, Decoration>> = {
-  'Georgia Institute of Technology (part-time, online)': { kind: 'yellowjacket', side: 'right' },
-  'University of California, Los Angeles': { kind: 'royce', side: 'left' },
-}
-const projectDecorations: Partial<Record<string, Decoration>> = {
-  'personal-automation-system': { kind: 'network', side: 'right' },
-  'fantasy-football': { kind: 'football', side: 'left' },
-  'rl-neural-architecture-search': { kind: 'network', side: 'right' },
-  'food-patterns': { kind: 'network', side: 'left' },
-}
-
-function EntryDecoration({ decoration }: { decoration?: Decoration }) {
-  return decoration ? <MarginMotif {...decoration} /> : null
-}
-
-function DecoratedProject({ project }: { project: Project }) {
-  return <div className="relative">
-    <EntryDecoration decoration={projectDecorations[project.slug]} />
-    <ProjectCard project={project} />
-  </div>
-}
 
 export const metadata: Metadata = {
   title: 'Resume',
@@ -52,7 +21,6 @@ function SectionTitle({ children }: { children: React.ReactNode }) {
 function RoleBlock({ item }: { item: Role }) {
   return (
     <div className="relative">
-      <EntryDecoration decoration={roleDecorations[item.org]} />
       <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
         <div>
           <h3 className="font-serif text-lg font-semibold">{item.role}</h3>
@@ -86,7 +54,13 @@ export default function Resume() {
   const earlier = projects.filter((p) => !p.sections)
 
   return (
-    <div className="pt-32 pb-24 px-6">
+    <div data-page="resume" className="site pb-24 px-6">
+      <nav className="jump" aria-label="Resume sections">
+        {['Experience', 'Education', 'Projects', 'Skills'].map(name => (
+          <a key={name} href={'#' + name.toLowerCase()}>{name}</a>
+        ))}
+        <Link href="/georgia-tech">Georgia Tech →</Link>
+      </nav>
       <div className="max-w-3xl mx-auto">
 
         {/* Header */}
@@ -95,7 +69,7 @@ export default function Resume() {
             <p className="font-sans text-stone text-sm tracking-[0.15em] uppercase mb-3">Resume</p>
             <h1 className="font-serif text-4xl font-semibold">Camden Weber</h1>
             <p className="text-bark/90 mt-2">{headline}</p>
-            <p className="text-stone text-sm mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            <p data-contact className="text-stone text-sm mt-2 flex flex-wrap gap-x-3 gap-y-1">
               <span>{location}</span>
               <a href={`mailto:${email}`} className="hover:text-rust transition-colors">{email}</a>
               <a href={links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-rust transition-colors">LinkedIn</a>
@@ -111,19 +85,18 @@ export default function Resume() {
           </a>
         </div>
 
-        <Reveal className="mb-14">
+        <Reveal id="experience" className="mb-14">
           <SectionTitle>Experience</SectionTitle>
           <div className="space-y-10">
             {experience.map((job) => <RoleBlock key={job.org} item={job} />)}
           </div>
         </Reveal>
 
-        <Reveal className="mb-14">
+        <Reveal id="education" className="mb-14">
           <SectionTitle>Education</SectionTitle>
           <div className="space-y-8">
             {education.map((ed) => (
               <div key={ed.school} className="relative">
-                <EntryDecoration decoration={educationDecorations[ed.school]} />
                 <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
                   <div>
                     <h3 className="font-serif text-lg font-semibold">{ed.degree}</h3>
@@ -152,14 +125,14 @@ export default function Resume() {
         <Reveal id="projects" className="mb-14 scroll-mt-28">
           <SectionTitle>Projects</SectionTitle>
           <div className="space-y-10">
-            {featured.map((p) => <DecoratedProject key={p.slug} project={p} />)}
+            {featured.map((p) => <div key={p.slug} className="relative"><ProjectCard project={p} /></div>)}
           </div>
           <div className="space-y-8 mt-10">
-            {earlier.map((p) => <DecoratedProject key={p.slug} project={p} />)}
+            {earlier.map((p) => <div key={p.slug} className="relative"><ProjectCard project={p} /></div>)}
           </div>
         </Reveal>
 
-        <Reveal className="mb-14">
+        <Reveal id="skills" className="mb-14">
           <SectionTitle>Skills</SectionTitle>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
             {Object.entries(skills).map(([category, items]) => (

@@ -9,7 +9,8 @@ export const metadata: Metadata = {
 
 export default function GeorgiaTechPage() {
   return (
-    <div className="pt-32 pb-24 px-6">
+    <div data-page="georgia-tech" className="site pb-24 px-6">
+      <Link className="study-back" href="/resume#education">← Resume</Link>
       <div className="max-w-3xl mx-auto">
         <p className="text-stone text-sm tracking-[0.15em] uppercase mb-4">Georgia Tech</p>
         <h1 className="font-serif text-4xl md:text-5xl font-semibold leading-tight mb-5">The learning log</h1>

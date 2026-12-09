@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   const earlier = projects.filter((p) => !p.sections)
 
   return (
-    <div className="pt-32 pb-24 px-6">
+    <div data-page="projects" className="site pt-32 pb-24 px-6">
       <div className="max-w-3xl mx-auto">
         <p className="text-stone text-sm tracking-[0.15em] uppercase mb-4">Projects</p>
         <h1 className="font-serif text-4xl md:text-5xl font-semibold leading-tight mb-5">Things I&apos;ve built</h1>

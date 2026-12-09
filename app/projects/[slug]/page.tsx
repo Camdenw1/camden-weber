@@ -28,7 +28,7 @@ export default async function ProjectPage({ params }: Props) {
   const others = featuredProjects.filter((p) => p.slug !== slug)
 
   return (
-    <div className="pt-28 pb-24 px-6">
+    <div data-page="projects" data-detail className="site pt-28 pb-24 px-6">
       <article className="max-w-2xl mx-auto">
         <Link href="/resume#projects" className="inline-flex items-center min-h-11 text-sm text-stone hover:text-bark mb-10">
           ← Back to resume

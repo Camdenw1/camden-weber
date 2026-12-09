@@ -6,7 +6,7 @@ import { siteUrl } from '@/lib/site'
 
 // Tells search engines every page that exists. Rebuilt on each deploy.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/about', '/resume', '/projects', '/recreation', '/blog', '/georgia-tech']
+  const pages = ['', '/resume', '/projects', '/recreation', '/blog', '/georgia-tech']
   return [
     ...pages.map((path) => ({ url: `${siteUrl}${path}` })),
     ...featuredProjects.map((p) => ({ url: `${siteUrl}/projects/${p.slug}` })),

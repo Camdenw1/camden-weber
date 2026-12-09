@@ -6,21 +6,16 @@ import { useEffect, useRef, useState } from 'react'
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/about', label: 'About' },
   { href: '/resume', label: 'Resume' },
   { href: '/recreation', label: 'Recreation' },
   { href: '/blog', label: 'Writing' },
 ]
 
-// Project pages live under the resume, so highlight Resume there too.
-function isActive(href: string, pathname: string) {
-  if (href === '/') return pathname === '/'
-  if (href === '/resume' && pathname.startsWith('/projects')) return true
-  return pathname.startsWith(href)
-}
-
 export default function Navbar() {
   const pathname = usePathname()
+  const section = pathname.startsWith('/georgia-tech') || pathname.startsWith('/projects')
+    ? '/resume' : pathname
+  const active = (href: string) => href === '/' ? section === '/' : section.startsWith(href)
   const [menuOpen, setMenuOpen] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -45,7 +40,7 @@ export default function Navbar() {
     <nav
       ref={navRef}
       aria-label="Main navigation"
-      className="fixed top-0 left-0 right-0 z-50 bg-[rgb(var(--nav))] border-b border-stone/20"
+      className="site-nav fixed top-0 left-0 right-0 z-50 bg-[rgb(var(--nav))] border-b border-stone/20"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && menuOpen) {
           event.preventDefault()
@@ -60,7 +55,8 @@ export default function Navbar() {
       }}
     >
       <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="font-serif text-lg font-semibold tracking-tight text-bark hover:text-moss transition-colors">
+        <Link href="/" onClick={() => setMenuOpen(false)} className="font-serif text-lg font-semibold tracking-tight text-bark hover:text-moss transition-colors">
+          <span className="site-logo" aria-hidden="true" />
           Camden Weber
         </Link>
 
@@ -70,9 +66,9 @@ export default function Navbar() {
             <Link
               key={href}
               href={href}
-              aria-current={isActive(href, pathname) ? 'page' : undefined}
+              aria-current={active(href) ? 'page' : undefined}
               className={`text-sm tracking-wide transition-colors ${
-                isActive(href, pathname)
+                active(href)
                   ? 'text-bark font-medium underline decoration-moss decoration-2 underline-offset-8'
                   : 'text-stone hover:text-bark'
               }`}
@@ -111,9 +107,9 @@ export default function Navbar() {
               key={href}
               href={href}
               onClick={() => setMenuOpen(false)}
-              aria-current={isActive(href, pathname) ? 'page' : undefined}
+              aria-current={active(href) ? 'page' : undefined}
               className={`py-3 text-sm tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust ${
-                isActive(href, pathname) ? 'text-bark font-medium underline decoration-moss decoration-2 underline-offset-8' : 'text-stone'
+                active(href) ? 'text-bark font-medium underline decoration-moss decoration-2 underline-offset-8' : 'text-stone'
               }`}
             >
               {label}

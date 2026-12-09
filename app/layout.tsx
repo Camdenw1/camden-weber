@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
+import './site.css'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { siteUrl } from '@/lib/site'
@@ -58,8 +59,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lora.variable} ${loraItalic.variable} ${dmSans.variable}`}>
       <body className="bg-cream text-bark font-sans antialiased">
+        <a className="skip-link" href="#main">Skip to content</a>
         <Navbar />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <Footer />
         <Analytics />
       </body>

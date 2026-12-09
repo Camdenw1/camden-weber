@@ -34,5 +34,8 @@ jobs:
       - name: Mobile navigation regression tests
         run: npm run test:mobile
 
+      - name: Travel map regression tests
+        run: npm run test:map
+
       - name: Build
         run: npm run build
