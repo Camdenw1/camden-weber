@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test:mobile": "node --test tests/mobile-navigation.test.cjs",
-    "check": "npm run lint && npm run typecheck && npm run test:mobile && npm run build"
+    "test:map": "node --test tests/travel-map.test.cjs",
+    "check": "npm run lint && npm run typecheck && npm run test:mobile && npm run test:map && npm run build"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

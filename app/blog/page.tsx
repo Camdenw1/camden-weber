@@ -13,7 +13,7 @@ export default function BlogIndex() {
   const posts = getAllPosts()
 
   return (
-    <div className="pt-32 pb-24 px-6">
+    <div data-page="blog" className="site pt-32 pb-24 px-6">
       <div className="max-w-5xl mx-auto">
 
         {/* Header */}
@@ -27,7 +27,7 @@ export default function BlogIndex() {
         {posts.length === 0 ? (
           <p className="text-stone italic text-sm">No posts yet. Check back soon.</p>
         ) : (
-          <section>
+          <section className="writing-list">
             <div className="divide-y divide-stone/20">
               {posts.map((post) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="group block py-8 first:pt-0">

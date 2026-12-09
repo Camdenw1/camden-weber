@@ -3,43 +3,20 @@
 @tailwind utilities;
 
 :root {
-  /* Theme colors as "R G B" so Tailwind can add opacity (e.g. text-bark/80) */
-  --cream: 255 255 255; /* white background */
-  --bark: 41 41 41;     /* neutral charcoal text */
-  --moss: 70 88 63;     /* readable green text */
-  --sage: 184 199 172;  /* primary accent fill */
-  --clay: 214 176 155;  /* secondary accent fill */
-  --stone: 100 100 100; /* muted text */
-  --terracotta: 170 83 47; /* fixed rustic orange action fill */
-  --rust: 135 81 57;    /* readable clay links */
-  --nav: 255 255 255;
-  --code: 242 244 240;
-  --paper: 250 251 249;
+  --cream: 255 255 255;
+  --nav: var(--cream);
+  --bark: 0 0 0;
+  --rust: var(--bark);
+  --moss: 27 85 151;
+  --terracotta: var(--bark);
+  --stone: 83 83 83;
+  --sage: 167 193 220;
+  --clay: 222 233 245;
+  --paper: 246 248 251;
+  --code: var(--paper);
   color-scheme: light;
-
   --font-serif: var(--font-lora), Georgia, Cambria, 'Times New Roman', serif;
   --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
-}
-
-/* Dark mode follows the visitor's phone or computer setting */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cream: 22 22 20;     /* #161614 */
-    --bark: 236 232 225;   /* #ECE8E1 */
-    --sage: 133 154 119;
-    --clay: 192 148 123;
-    --moss: 174 195 158;   /* #9AA88A */
-    --stone: 166 159 151;  /* #A69F97 */
-    --rust: 222 124 84;    /* #DE7C54 */
-    --nav: 30 30 27;       /* #1E1E1B */
-    --code: 42 42 39;      /* #2A2A27 */
-    --paper: 31 30 26;     /* #1F1E1A */
-    color-scheme: dark;
-  }
-
-  /* Darken the travel map's tiles (not the pins) so it doesn't glare */
-  .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9); }
-  .leaflet-container { background: rgb(var(--cream)); }
 }
 
 html {
@@ -78,7 +55,7 @@ h1, h2, h3 {
 .prose-camden pre { background: #1C1C1A; color: #F9F7F4; padding: 1.25rem; border-radius: 8px; overflow-x: auto; margin-bottom: 1.5rem; }
 .prose-camden pre code { background: none; padding: 0; }
 .prose-camden hr { border-color: rgb(var(--stone) / 0.25); margin: 2rem 0; }
-.prose-camden img { max-width: 100%; height: auto; display: block; margin: 2rem auto; border-radius: 16px; }
+.prose-camden img { max-width: 100%; height: auto; display: block; margin: 2rem auto; border-radius: 12px; }
 .prose-camden p:has(> img) { text-align: center; margin-bottom: 0; }
 .prose-camden p:has(> img) + p > em { display: block; text-align: center; font-size: 0.8rem; color: rgb(var(--stone)); font-style: normal; margin-top: 0.5rem; margin-bottom: 1.5rem; }
 
@@ -94,51 +71,30 @@ a:focus-visible, button:focus-visible {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-/* Artwork stays in the gutters and follows its content block as copy changes. */
-.about-palm-frame {
-  position: absolute;
-  top: 10rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 3rem), 1250px);
-  opacity: 0.32;
-  pointer-events: none;
-  z-index: -1;
+@media (max-width:767px) {
+  .atlas-canvas .leaflet-bar.leaflet-control-zoom a {width:44px;height:44px;line-height:44px}
 }
-.margin-motif { display: none; pointer-events: none; }
-@media (min-width: 1024px) {
-  .margin-motif { display: block; position: absolute; top: 0.25rem; width: 100px; height: 88px; color: rgb(var(--terracotta)); opacity: 0.38; }
-  .margin-motif-left { right: calc(100% + 24px); }
-  .margin-motif-right { left: calc(100% + 24px); }
+.travel-atlas {--water:#e5f1fb; font-family:var(--font-sans)}
+.atlas-toolbar,.atlas-legend {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.atlas-toolbar {margin:0 0 14px}
+.atlas-toolbar :is(button,select) {color:inherit;font:inherit;font-size:14px;min-height:44px;border-radius:9px;padding:0 14px}
+.atlas-toolbar select {min-width:0;width:300px;max-width:100%;flex:0 1 300px;border:1px solid rgb(var(--stone)/.3);background:rgb(var(--cream))}
+.atlas-toolbar button {background:#eaf2fd;color:#151b27;font-weight:550}
+.atlas-toolbar button:hover {background:#dceafa}
+.travel-atlas .atlas-canvas {height:420px;width:100%;border-radius:14px;background:var(--water);isolation:isolate;outline:1px solid #203a5215}
+.atlas-canvas svg.leaflet-image-layer {max-width:none;max-height:none;pointer-events:none}
+.atlas-canvas .leaflet-popup-content {font-size:14px;margin:13px 30px 13px 16px}
+.atlas-regular {--pin:#2868bb}
+.atlas-mountain {--pin:#d95441}
+.atlas-park {--pin:#168665}
+.atlas-pin {display:grid;place-items:center}
+.atlas-pin::before,.atlas-legend span::before {content:'';display:inline-block;width:11px;height:11px;background:var(--pin);border-radius:50%}
+.atlas-pin::before {box-shadow:0 0 0 1.6px white,0 1px 5px #112c5866}
+.atlas-pin:is(:hover,:focus)::before {transform:scale(1.35)}
+.atlas-legend {margin-top:16px;justify-content:center;font-size:13px;gap:10px 22px}
+.atlas-legend span {display:flex;gap:7px;align-items:center}
+@media(max-width:540px) {
+  .atlas-toolbar select {flex:1;width:0}
+  .atlas-legend {font-size:12px;gap:8px 12px}
+  .travel-atlas .atlas-canvas {height:340px}
 }
-@media (min-width: 1280px) {
-  .margin-motif { width: 120px; height: 100px; }
-  .margin-motif-left { right: calc(100% + 40px); }
-  .margin-motif-right { left: calc(100% + 40px); }
-}
-@media (max-width: 1023px) {
-  .about-palm-frame { opacity: 0.18; }
-}
-@media (max-width: 767px) {
-  .about-palm-frame { display: none; }
-  .leaflet-container .leaflet-bar.leaflet-control-zoom a {
-    width: 44px;
-    height: 44px;
-    line-height: 44px;
-  }
-}
-.personal-collage {
-  position: relative;
-  width: min(100%, 340px);
-  height: 132px;
-  margin-top: 24px;
-  color: rgb(var(--terracotta));
-  pointer-events: none;
-}
-.personal-collage svg { position: absolute; opacity: .5; }
-.collage-palm { left: 0; top: 0; width: 52px; height: 100px; stroke-width: 2; }
-.collage-coast { left: 52px; bottom: 6px; width: 60px; height: 32px; }
-.collage-royce { left: 112px; bottom: 5px; width: 98px; height: 57px; }
-.collage-network { left: 128px; top: 1px; width: 48px; height: 40px; }
-.collage-mountain { right: 5px; top: 6px; width: 88px; height: 74px; }
-.collage-ball { right: 28px; bottom: 2px; width: 43px; height: 36px; }

@@ -45,7 +45,7 @@ export default async function BlogPost({ params }: Props) {
   const { prev, next } = getAdjacentPosts(slug)
 
   return (
-    <div className="pb-24">
+    <div data-page="blog" data-detail className="site pb-24">
 
       {/* Photographs retain their subjects and sit within the page gutters. */}
       {post.coverImage && (
